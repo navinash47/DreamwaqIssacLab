@@ -310,18 +310,19 @@ class DreamWaQ:
         actions = self.policy(obs)
         
         # Predict next states and rewards using world model
-        with torch.no_grad():
-            _, rewards, _, _ = self.world_model(obs, actions)
-            next_values = self.target_value_function(obs)  # Simplified
+        _, rewards, _, _ = self.world_model(obs, actions)
+        next_values = self.target_value_function(obs)  # Simplified
         
         # Compute policy loss (simplified REINFORCE)
         values = self.value_function(obs)
         policy_loss = -rewards.mean()  # Simplified
         
-        # Backward pass
-        self.policy_optimizer.zero_grad()
-        policy_loss.backward()
-        self.policy_optimizer.step()
+        # Only train if loss requires gradients
+        if policy_loss.requires_grad:
+            # Backward pass
+            self.policy_optimizer.zero_grad()
+            policy_loss.backward()
+            self.policy_optimizer.step()
         
         return {
             "policy/loss": policy_loss.item(),

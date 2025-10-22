@@ -15,10 +15,9 @@ import time
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
-    from omni.isaac.lab.apps import ManagerBasedRLEnvCfg
-    from omni.isaac.lab.envs import ManagerBasedRLEnv
-    from omni.isaac.lab.utils import configclass
-    from omni.isaac.lab.utils.dict import update_dict
+    from isaaclab.envs import ManagerBasedRLEnv
+    from isaaclab.utils import configclass
+    from isaaclab.utils.dict import update_dict
     
     # Import our custom configuration
     from configs.go1_rough_terrain import Go1RoughTerrainCfg
