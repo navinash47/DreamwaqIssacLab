@@ -27,8 +27,9 @@ try:
     from dreamwaq import DreamWaQ, DreamWaQConfig
     
     ISAAC_LAB_AVAILABLE = True
+    print("✅ Isaac Lab is available and ready!")
 except ImportError as e:
-    print(f"Isaac Lab not available: {e}")
+    print(f"❌ Isaac Lab not available: {e}")
     print("Falling back to simplified environment...")
     import gymnasium as gym
     ISAAC_LAB_AVAILABLE = False
